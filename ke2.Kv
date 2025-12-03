@@ -1,0 +1,766 @@
+<CanvasWidget1@Widget>:
+
+	# creating canvas
+	canvas:
+		Color:
+			rgba: 0.135,0.206,0.250 , 1 # Blue
+
+		# size and position of Canvas
+		Rectangle:
+			pos: self.pos
+			size: self.size
+# <MyWidget>:
+#     id: my_widget
+#     FileChooserListView:
+#         id: filechooser
+#         on_selection: my_widget.selected(filechooser.selection)
+#     Image:
+#         id: image
+#         source: ""
+
+<LoginWindow>:
+    name: "login"
+     
+
+    username:username
+    password:password
+
+    FloatLayout:
+
+
+        Label:
+            text:'Log In page'
+            size_hint: 0.5,0.12
+            pos_hint: {"x":0.25, "top":1}
+            font_size: (root.width**2 + root.height**2) / 14**4
+        Label:
+            text:'User Name: '
+            size_hint: 0.5,0.12
+            pos_hint: {"x":0, "top":0.8}
+            font_size: (root.width**2 + root.height**2) / 14**4
+
+        TextInput:
+            id: username
+            pos_hint: {"x":0.5, "top":0.8}
+            size_hint: 0.4, 0.12
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4
+
+        Label:
+            text:'Password: '
+            background_text:0,0,1,1
+            size_hint: 0.5,0.12
+            pos_hint: {"x":0, "top":0.8-0.13*2}
+            font_size: (root.width**2 + root.height**2) / 14**4
+
+        TextInput:
+            id: password
+            pos_hint: {"x":0.5, "top":0.8-0.13*2}
+            size_hint: 0.4, 0.12         
+            multiline: False
+            password: True
+            font_size: (root.width**2 + root.height**2) / 14**4
+
+        Button:
+            background_color: .03,.2,.38,0.8
+            pos_hint:{"x":0.3,"y":0.18}
+            size_hint: 0.4, 0.1
+            font_size: (root.width**2 + root.height**2) / 14**4
+            text: "Log In"
+            on_release:
+                root.manager.transition.direction = "left"
+                root.submit()
+
+        Button:
+            background_color:.2,.25,.38,0.8
+            pos_hint:{"x":0.3,"y":0.05}
+            size_hint: 0.4, 0.1
+            text: "Sign Up"
+            font_size: (root.width**2 + root.height**2) / 14**4
+            on_release:
+                root.manager.transition.direction = "up"
+                root.sign()
+
+
+<SignUpWindow>:
+    name:'SignUp'
+
+    username: username
+    namee: name
+    password1:password1
+
+    FloatLayout:
+        Label:
+            text:'Sign Up page'
+            size_hint: 0.2,0.12
+            pos_hint: {"x":0.38, "top":1}
+            font_size: (root.width**2 + root.height**2) / 14**4
+        Label:
+            text:'User Name: '
+            size_hint: 0.35,0.100000
+            pos_hint: {"x":0.1, "top":0.8}
+            font_size: (root.width**2 + root.height**2) / 14**4
+        TextInput:
+            id: username
+            pos_hint: {"x":0.4, "top":0.8}
+            size_hint: 0.35,0.100000
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4
+        Label:
+            text:'Name: '
+            size_hint: 0.35,0.100000
+            pos_hint: {"x":0.1, "top":0.8-0.1*2}
+            font_size: (root.width**2 + root.height**2) / 14**4 
+        TextInput:
+            id: name
+            pos_hint: {"x":0.4, "top":0.8-0.1*2}
+            size_hint: 0.35,0.100000
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4             
+        Label:
+            text:'Password: '
+            size_hint: 0.35,0.100000
+            pos_hint: {"x":0.1, "top":0.8-0.2*2}
+            font_size: (root.width**2 + root.height**2) / 14**4
+        TextInput:
+            id: password1
+            pos_hint: {"x":0.4, "top":0.8-0.2*2}
+            size_hint: 0.35,0.100000
+            multiline: False
+            password: True
+            font_size: (root.width**2 + root.height**2) / 14**4    
+        Button:
+            background_color:.2,.25,.38,0.8
+            pos_hint:{"x":0.3,"y":0.05}
+            size_hint: 0.4, 0.1
+            text: "Sign Up"
+            font_size: (root.width**2 + root.height**2) / 14**4
+            on_release:
+                root.manager.transition.direction = "left"
+                root.sign()     
+
+<Base>:
+    Button:
+        background_normal: 'D:\kimia\ic1.png'
+        size_hint: 0.13, 0.13
+        pos_hint: {"x":0, 'left':0,'bottom':0}
+        on_release:
+            root.manager.transition.direction = "right"
+            root.home()
+    Button:
+        background_normal: 'D:\kimia\ic2.png'
+        size_hint: 0.124, 0.12
+        pos_hint: {"x":0.22, 'left':0,'bottom':0}
+        on_release:
+            root.manager.transition.direction = "right"
+            root.search()
+    Button:
+        background_normal: 'D:\kimia\ic6.png'
+        size_hint: 0.13, 0.13
+        pos_hint: {"x":0.66, 'left':0,'bottom':0}
+        on_release:
+            root.manager.transition.direction = "right"
+            root.save()
+    Button:
+        background_normal: 'D:\kimia\ic5.png'
+        size_hint: 0.13, 0.13
+        pos_hint: {"x":0.86, 'left':0,'bottom':0}
+        on_release:
+            root.manager.transition.direction = "right"
+            root.profile()     
+    Button:
+        background_normal: 'D:\kimia\ic3.png'
+        size_hint: 0.13, 0.13
+        pos_hint: {"x":0.44, 'left':0,'bottom':0}
+        on_release:
+            root.manager.transition.direction = "right"
+            root.chatbox()                    
+
+<HomeWindow>:
+    name:'Home'
+
+<SaveWindow>:
+    name:'Save'
+    FloatLayout:
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back4()
+
+<Info>:
+    name: 'Info'
+    namee:name
+    username: username
+    age: age
+    university: university
+    major: major
+    city: city
+    FloatLayout:
+        Label:
+            text:'user name: '
+            size_hint: 0.08,0.08
+            pos_hint: {"x":0.1, "y":0.57}
+            font_size: (root.width**2 + root.height**2) / 14**4
+        TextInput:
+            id: username
+            pos_hint: {"x":0.24, "y":0.57}
+            size_hint: 0.18,0.09
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4
+        Label:
+            text:'name: '
+            size_hint: 0.08,0.08
+            pos_hint: {"x":0.52, "y":0.57}
+            font_size: (root.width**2 + root.height**2) / 14**4 
+        TextInput:
+            id: name
+            pos_hint: {"x":0.67, "y":0.57}
+            size_hint: 0.18,0.09
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4             
+        Label:
+            text:'age: '
+            size_hint: 0.08,0.08
+            pos_hint: {"x":0.1, "y":0.46}
+            font_size: (root.width**2 + root.height**2) / 14**4
+        TextInput:
+            id: age
+            pos_hint: {"x":0.24, "y":0.46}
+            size_hint:  0.18,0.09
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4
+        Label:
+            text:'university:' 
+            size_hint: 0.08,0.08
+            pos_hint: {"x":0.52, "y":0.46}
+            font_size: (root.width**2 + root.height**2) / 14**4
+        TextInput:
+            id: university
+            pos_hint: {"x":0.67, "y":0.46}
+            size_hint: 0.18,0.09
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4
+        Label:
+            text:'major: '
+            size_hint: 0.08,0.08
+            pos_hint: {"x":0.1, "y":0.35}
+            font_size: (root.width**2 + root.height**2) / 14**4 
+        TextInput:
+            id: major
+            pos_hint: {"x":0.24, "y":0.35}
+            size_hint: 0.18,0.09
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4             
+        Label:
+            text:'city: '
+            size_hint:0.08,0.08
+            pos_hint: {"x":0.55, "y":0.35}
+            font_size: (root.width**2 + root.height**2) / 14**4
+        TextInput:
+            id: city
+            pos_hint: {"x":0.67, "y":0.35}
+            size_hint: 0.18,0.09
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4
+
+        Button:
+            text:'apply'
+            pos_hint:{"x":0.3,"bottom":1}
+            size_hint: 0.4, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.apply()
+
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back3()        
+<ChatWindow>:
+    name: 'chat'
+    username: username
+    message: message
+    message_box: message_box
+    scrollview: scrollview
+
+    FloatLayout:
+        orientation: 'vertical'
+        ScrollView:
+            id: scrollview
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_y: None
+                height: self.minimum_height
+                Label:
+                    id: message_box
+                    text: ''
+                    size_hint_y: None
+                    height: self.texture_size[1]
+        TextInput:
+            id: username
+            hint_text: 'Username'
+            size_hint: 0.18,0.08
+            pos_hint: {'top':.2,'x':0}
+            multiline: False
+        TextInput:
+            id: message
+            hint_text: 'Message'
+            pos_hint: {"x":0}
+            size_hint: .9,.1
+
+            multiline: False
+        Button:
+            text: 'Send'
+            size_hint: 0.1, 0.1
+            pos_hint: {'x':.9}
+            on_press: root.send_message()
+
+        Button:
+            text: 'Back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_press: root.back()
+
+
+
+    
+
+
+
+
+<ProfileWindow>:
+    name:'Profile'
+
+    FloatLayout:
+        Label:
+            id:namee
+            pos_hint: {'x':.2}
+            size_hint: 0.1, 0.1
+
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back2()
+        Button:
+            text:'change info'
+            pos_hint:{"x":0.3,"y":0.64}
+            size_hint: 0.4, 0.1
+            on_release:
+                root.manager.transition.direction = "up"
+                root.info()        
+
+<SearchWindow>:
+    name:'searching'
+    FloatLayout:
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back5()
+
+<Teacher1Screen>:
+    name:'teacher1_screen'
+    FloatLayout:
+        Label:
+            id:namee
+            text:'name:'
+            pos_hint: {"x":0.05, "top":0.75}
+            size_hint: 0.1, 0.1
+        Label:
+            id:namee
+            text:'about:'
+            pos_hint: {"x":0.05, "top":0.55}
+            size_hint: 0.1, 0.1
+        Label:
+            id:namee
+            text:'Danyal Mirizade'
+            pos_hint: {"x":0.25, "top":0.75}
+            size_hint: 0.1, 0.1
+        Label:
+            id:namee
+            text:'life is shorter than you think'
+            pos_hint: {"x":0.25, "top":0.55}
+            size_hint: 0.1, 0.1
+
+        Button:
+            text:'comment'
+            pos_hint: {"x":0}
+            size_hint: 0.135, 0.135
+            on_release:
+                root.manager.transition.direction = "up"
+                root.comments()
+        Button:
+            text:'add image'
+            pos_hint: {"x":.45}
+            size_hint: 0.135, 0.135
+            on_release:
+                root.manager.transition.direction = "up"
+                root.add_image()
+        Button:
+            text:'all image'
+            pos_hint: {"x":.85}
+            size_hint: 0.135, 0.135
+            on_release:
+                root.manager.transition.direction = "up"
+                root.all_image()
+
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back6()
+<add_image_screen>:
+    id:add_image_screen
+    orientation: 'vertical'
+    FloatLayout:
+
+        FileChooserListView:
+            id: file_chooser
+            pos_hint: {"x":.8}
+            on_selection: add_image_screen.on_selection(self)
+        Image:
+            id: image
+            pos_hint: {'x':.5}
+            size_hint: 0.3, 0.3
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back6()
+        Button:
+            text:'send'
+            pos_hint: {'x':0}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.send()
+<all_image>:
+    id:all_image
+
+    FloatLayout:
+
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back6()
+
+ 
+
+
+
+
+
+
+<Uni1Screen>:
+    name:'uni1_screen'
+    FloatLayout:
+        Label:
+            id:namee
+            text:'name:'
+            pos_hint: {"x":0.05, "top":0.75}
+            size_hint: 0.1, 0.1
+        Label:
+            id:namee
+            text:'about:'
+            pos_hint: {"x":0.05, "top":0.55}
+            size_hint: 0.1, 0.1
+        Label:
+            id:namee
+            text:'Mohaghegh Ardabili'
+            pos_hint: {"x":0.25, "top":0.75}
+            size_hint: 0.1, 0.1
+        Label:
+            id:namee
+            text:'bullshit uni with bullshit ppl'
+            pos_hint: {"x":0.25, "top":0.55}
+            size_hint: 0.1, 0.1
+
+        Button:
+            text:'comment'
+            pos_hint: {"x":0}
+            size_hint: 0.135, 0.135
+            on_release:
+                root.manager.transition.direction = "up"
+                root.comments()
+
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back6()
+
+
+<Major1Screen>:
+    name:'major1_screen'
+    FloatLayout:
+        Label:
+            id:namee
+            text:'name:'
+            pos_hint: {"x":0.05, "top":0.75}
+            size_hint: 0.1, 0.1
+        Label:
+            id:namee
+            text:'about:'
+            pos_hint: {"x":0.05, "top":0.55}
+            size_hint: 0.1, 0.1
+        Label:
+            id:namee
+            text:'Computer Science'
+            pos_hint: {"x":0.25, "top":0.75}
+            size_hint: 0.1, 0.1
+        Label:
+            id:namee
+            text:'coolest major'
+            pos_hint: {"x":0.25, "top":0.55}
+            size_hint: 0.1, 0.1
+        Button:
+            text:'add image'
+            pos_hint: {"x":.45}
+            size_hint: 0.135, 0.135
+            on_release:
+                root.manager.transition.direction = "up"
+                root.add_image_screen_major()
+        Button:
+            text:'all image'
+            pos_hint: {"x":.85}
+            size_hint: 0.135, 0.135
+            on_release:
+                root.manager.transition.direction = "up"
+                root.all_image_major()
+
+        Button:
+            text:'comment'
+            pos_hint: {"x":0}
+            size_hint: 0.135, 0.135
+            on_release:
+                root.manager.transition.direction = "up"
+                root.comments()
+
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back6()
+
+<add_image_screen_major>:
+    id:add_image_screen_major
+    orientation: 'vertical'
+    FloatLayout:
+
+        FileChooserListView:
+            id: file_chooser
+            pos_hint: {"x":.8}
+            on_selection: add_image_screen_major.on_selection(self)
+        Image:
+            id: image
+            pos_hint: {'x':.5}
+            size_hint: 0.3, 0.3
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back6()
+        Button:
+            text:'send'
+            pos_hint: {'x':0}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.send()
+
+<all_image_major>:
+    id:all_image
+
+    FloatLayout:
+
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back6()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<comment_screen_teacher1>:
+    name:'comment_screen_t1'
+    teacher1:teacher1
+    comment:comment
+
+    FloatLayout:
+        TextInput:
+            id: teacher1
+            pos_hint: {"x":0}
+            size_hint: .9,.1
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4
+        TextInput:
+            id: comment
+            pos_hint: {"top":.85}
+            size_hint: 1,.7
+            multiline: True
+            readonly: True
+            font_size: (root.width**2 + root.height**2) / 14**4
+
+        Button:
+            text:'send'
+            pos_hint: {'x':.9}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.send_comment()
+
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "right"
+                root.back7()
+
+<comment_screen_uni1>:
+    name:'comment_screen_u1'
+    university1: university1
+    comment:comment
+
+    FloatLayout:
+        TextInput:
+            id: university1
+            pos_hint: {"x":0}
+            size_hint: .9,.1
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4
+        TextInput:
+            id: comment
+            pos_hint: {"top":.85}
+            size_hint: 1,.7
+            multiline: True
+            readonly: True
+            font_size: (root.width**2 + root.height**2) / 14**4
+
+        Button:
+            text:'send'
+            pos_hint: {'x':.9}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.send_comment()
+
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back8()
+
+<comment_screen_major1>:
+    name:'comment_screen_m1'
+    major1: major1
+    comment:comment
+
+    FloatLayout:
+        TextInput:
+            id: major1
+            pos_hint: {"x":0}
+            size_hint: .9,.1
+            multiline: False
+            font_size: (root.width**2 + root.height**2) / 14**4
+        TextInput:
+            id: comment
+            pos_hint: {"top":.85}
+            size_hint: 1,.7
+            multiline: True
+            readonly: True
+            font_size: (root.width**2 + root.height**2) / 14**4
+
+        Button:
+            text:'send'
+            pos_hint: {'x':.9}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.send_comment()
+
+        Button:
+            text:'back'
+            pos_hint: {'top':1}
+            size_hint: 0.1, 0.1
+            on_release:
+                root.manager.transition.direction = "left"
+                root.back9()
+
+<SampBoxLayout>: 
+    Spinner: 
+        id: teacher 
+        on_text: root.on_spiner(teacher.text) 
+
+        text: "Teacher"
+        values: ["Danyal Mirizadeh", "Kazem Haghnezhad", "Safar Parsi"] 
+        size_hint: None, None
+        size: 200, 50
+        pos_hint:{"x":0.15, "top":0.8} 
+
+    Spinner: 
+        id: major 
+        on_text: root.on_spiner(major.text) 
+
+        text: "Major"
+        values: ["Computer Science", "Civil Engineer", "Mathematics Field"] 
+        size_hint: None, None
+        size: 200, 50
+        pos_hint:{"x":0.4 ,"top":0.8} 
+
+    Spinner: 
+        id: university 
+        on_text: root.on_spiner(university.text) 
+
+        text: "Uneversity"
+        values: ["Mohaghegh Ardabili", "Sharif ", "Tabriz"] 
+        size_hint: None, None
+        size: 200, 50
+        pos_hint:{"x":0.65 ,"top":0.8}
+
+<Ellipsekv>:
+ 
+    # Setting column to 4
+    cols:4
+    
+    RelativeLayout:
+        canvas:
+            Ellipse:
+                pos: 80,420
+                size: 100,100        
